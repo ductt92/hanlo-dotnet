@@ -15,8 +15,12 @@ namespace HanLo.Api.Controllers;
 [Route("api/{backend:regex(^(node|go|dotnet)$)}")]
 public class SyncController(HanLoDbContext db, IConfiguration cfg) : AppSecretController(cfg)
 {
-    // App React chỉ đồng bộ khóa tiến độ học; không nhận khóa lạ để không ai ghi rác vào DB
-    public static readonly HashSet<string> AllowedKeys = ["hanlo-v2"];
+    // Đúng ba khóa bản Node/Go nhận; không nhận khóa lạ để không ai ghi rác vào DB
+    public static readonly HashSet<string> AllowedKeys = [
+        "dadiqua-trip", // dấu tích địa điểm đã ghé trong chuyến đi
+        "da-di-qua-v1", // trạng thái + ghi chú từng tỉnh
+        "hanlo-v2",     // tiến độ học tiếng Trung
+    ];
     private const int MaxBytes = 1 << 20;
 
     public record PutBody(JsonElement? Data, long? Base);

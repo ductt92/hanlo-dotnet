@@ -64,8 +64,9 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<HanLoDbContext>();
-    // Migration viết cho SQL Server; SQLite và PostgreSQL tạo bảng thẳng từ model
+    // Migration viết cho SQL Server; SQLite tạo bảng thẳng từ model; PostgreSQL có thể là DB dùng chung với bản Node/Go
     if (db.Database.IsSqlServer()) await db.Database.MigrateAsync();
+    else if (db.Database.IsNpgsql()) await PostgresSetup.EnsureCreatedAsync(db);
     else await db.Database.EnsureCreatedAsync();
     await scope.ServiceProvider.GetRequiredService<ContentImporter>()
         .ImportIfEmptyAsync(app.Services.GetRequiredService<ContentPaths>().DataDir);

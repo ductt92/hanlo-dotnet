@@ -21,11 +21,27 @@ public class HanLoDbContext(DbContextOptions<HanLoDbContext> options) : DbContex
         // Bảng docs: dữ liệu đồng bộ của app React, cùng hợp đồng với bản Node/Go
         b.Entity<SyncDoc>(e =>
         {
-            e.ToTable("Docs");
             e.HasKey(x => x.Key);
-            e.Property(x => x.Key).HasMaxLength(50);
             e.Property(x => x.Data).IsRequired();
+            if (Database.IsNpgsql())
+            {
+                // Trên PostgreSQL dùng chung đúng bảng public.docs của bản Node/Go (cùng tên cột, data jsonb),
+                // nên đổi qua lại Node ↔ Go ↔ .NET không mất dữ liệu. Bảng do Postgres.EnsureDocsTable tạo, không nằm trong model tạo bảng.
+                e.ToTable("docs", "public", t => t.ExcludeFromMigrations());
+                e.Property(x => x.Key).HasColumnName("key");
+                e.Property(x => x.Data).HasColumnName("data").HasColumnType("jsonb");
+                e.Property(x => x.Version).HasColumnName("version");
+                e.Property(x => x.UpdatedAt).HasColumnName("updated_at");
+            }
+            else
+            {
+                e.ToTable("Docs");
+                e.Property(x => x.Key).HasMaxLength(50);
+            }
         });
+
+        // Trên PostgreSQL các bảng còn lại nằm trong schema riêng "hanlo", để ở chung cơ sở dữ liệu với bản Node/Go
+        if (Database.IsNpgsql()) b.HasDefaultSchema("hanlo");
 
         b.Entity<Level>(e =>
         {

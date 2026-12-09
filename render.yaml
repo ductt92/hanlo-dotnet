@@ -1,4 +1,5 @@
-# Render Blueprint: 2 API .NET (gói free) + 1 PostgreSQL free cho Hán Lộ.
+# Render Blueprint: 2 API .NET (gói free). API Hán Lộ dùng chung PostgreSQL (Neon) với bản Node/Go;
+# hanlo-db chỉ còn là DB dự phòng, không service nào trỏ tới.
 # Giao diện của cả hai nằm trên Vercel (vercel.json), Vercel chuyển /api sang các service này.
 services:
   - type: web
@@ -11,10 +12,11 @@ services:
     envVars:
       - key: Database__Provider
         value: Postgres
-      - key: ConnectionStrings__Postgres
-        fromDatabase: { name: hanlo-db, property: connectionString }
-      - key: Sync__AppSecret          # mã đồng bộ nhập ở nút "Đồng bộ" của app, xem trong Render → Environment
-        generateValue: true
+      # Dùng chung DB và mã với bản Node/Go (Neon): điền tay trong Render → Environment, Blueprint không ghi đè
+      - key: ConnectionStrings__Postgres   # = DATABASE_URL của bản Node/Go
+        sync: false
+      - key: Sync__AppSecret               # = APP_SECRET của bản Node/Go
+        sync: false
       - key: Jwt__Key
         generateValue: true
       - key: Ai__GeminiApiKey         # tùy chọn: điền để bật Hỏi AI qua server

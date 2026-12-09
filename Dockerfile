@@ -1,0 +1,29 @@
+# 1 image chứa cả API (.NET 8) và giao diện Vue đã build (phục vụ từ wwwroot)
+
+FROM node:20-alpine AS web
+WORKDIR /web
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS api
+WORKDIR /src
+COPY backend/src/HanLo.Core/HanLo.Core.csproj src/HanLo.Core/
+COPY backend/src/HanLo.Api/HanLo.Api.csproj src/HanLo.Api/
+RUN dotnet restore src/HanLo.Api/HanLo.Api.csproj
+COPY backend/src/ src/
+RUN dotnet publish src/HanLo.Api/HanLo.Api.csproj -c Release -o /out --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=api /out ./
+COPY --from=web /web/dist ./wwwroot
+COPY data ./data
+RUN mkdir -p /app/db && chown app /app/db
+ENV ASPNETCORE_URLS=http://+:8080 \
+    Content__DataDir=/app/data \
+    ConnectionStrings__Sqlite="Data Source=/app/db/hanlo.db"
+USER app
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "HanLo.Api.dll"]

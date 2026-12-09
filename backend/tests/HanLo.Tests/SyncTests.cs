@@ -88,3 +88,16 @@ public class SyncTests(ApiFactory factory) : IClassFixture<ApiFactory>
         r.StatusCode.Should().Be(HttpStatusCode.ServiceUnavailable);
     }
 }
+
+public class PostgresUrlTests
+{
+    [Fact]
+    public void Url_becomes_key_value_connection_string()
+    {
+        var cs = HanLo.Api.Data.PostgresUrl.ToConnectionString("postgresql://hanlo:p%40ss@dpg-abc-a.singapore-postgres.render.com/hanlo_db");
+        cs.Should().Contain("Host=dpg-abc-a.singapore-postgres.render.com").And.Contain("Database=hanlo_db")
+            .And.Contain("Username=hanlo").And.Contain("Password=p@ss").And.Contain("SSL Mode=Require");
+        HanLo.Api.Data.PostgresUrl.ToConnectionString("postgresql://u:p@dpg-internal/db").Should().Contain("SSL Mode=Prefer").And.Contain("Port=5432");
+        HanLo.Api.Data.PostgresUrl.ToConnectionString("Host=x;Database=y").Should().Be("Host=x;Database=y");
+    }
+}

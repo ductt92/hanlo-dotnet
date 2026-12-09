@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dự án .NET · Trần Trọng Đức</title>
+<style>
+  :root { color-scheme: light; --ink: #1f2328; --muted: #5b6168; --line: #e4e0d8; --paper: #faf8f4; --red: #b3372b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  p.lead { color: var(--muted); margin: 0 0 40px; }
+  .card { display: block; padding: 24px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: inherit; text-decoration: none; }
+  .card:hover { border-color: var(--red); }
+  .card h2 { margin: 0 0 6px; font-size: 20px; color: var(--red); }
+  .card p { margin: 0; color: var(--muted); }
+  .card h2 a { color: inherit; text-decoration: none; }
+  .card h2 a::after { content: " →"; }
+  .stack { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hai dự án ASP.NET Core</h1>
+  <p class="lead">Giao diện chạy trên Vercel, API .NET chạy trên Render (gói miễn phí: lần mở đầu sau một lúc không dùng có thể chờ khoảng 30–60 giây).</p>
+
+  <div class="card">
+    <h2><a href="/hoc-tieng-trung/">Hán Lộ · Học tiếng Trung HSK 3.0</a></h2>
+    <p>340 bài, ôn tập thẻ ghi nhớ, luyện tập, tập viết, tra từ. Tiến độ đồng bộ giữa các máy qua API .NET.</p>
+    <div class="stack">React 18 · ASP.NET Core 8 · EF Core · PostgreSQL · <a href="https://github.com/ductt92/hanlo-dotnet">GitHub</a></div>
+  </div>
+
+  <div class="card">
+    <h2><a href="/mini-erp/">Mini ERP · Kho và mua hàng</a></h2>
+    <p>CRUD sản phẩm, nhà cung cấp, kho, đơn mua, nhập kho, thanh toán, báo cáo. Đăng nhập demo: <code>admin</code> / <code>Password@123</code>.</p>
+    <div class="stack">Vue 3 · ASP.NET Core 8 · Clean Architecture · CQRS · <a href="https://github.com/ductt92/mini-erp-inventory">GitHub</a></div>
+  </div>
+
+  <footer>Bản demo: dữ liệu Mini ERP được tạo lại mỗi khi server khởi động.</footer>
+</main>
+</body>
+</html>

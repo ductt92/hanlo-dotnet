@@ -28,7 +28,7 @@ giọng đọc của trình duyệt. Trang Video thì trống.
 - Mỗi phản hồi có header `X-Backend: dotnet`, nên client biết bản API nào đã trả lời.
 - Dữ liệu sync lưu nguyên JSON trong bảng `Docs`. Khóa Gemini riêng của người dùng bị client bỏ ra trước khi gửi.
 - Nội dung bài học dùng chung đúng một nguồn với app React: `frontend/app/src/data/lessons*.json`.
-- Hai provider: SQLite (mặc định) dùng `EnsureCreated`, SQL Server dùng migration (`InitialCreate`, `AddSyncDocs`).
+- Ba provider: SQLite (mặc định) và PostgreSQL dùng `EnsureCreated`, SQL Server dùng migration (`InitialCreate`, `AddSyncDocs`). Chuỗi kết nối dạng URL `postgresql://…` (Render, Neon) được tự đổi sang dạng Npgsql.
 
 ## Cấu trúc
 
@@ -42,6 +42,8 @@ backend/
 └─ tests/HanLo.Tests       xUnit: hợp đồng sync (401/400/409), SRS, importer, integration test
 Dockerfile                 build React → build .NET → 1 image aspnet
 docker-compose.yml         app + SQL Server
+render.yaml                Render Blueprint: API Hán Lộ + API mini-erp + PostgreSQL
+vercel.json, deploy/       Vercel: trang giới thiệu, /hoc-tieng-trung/ (React), /mini-erp/ (Vue, clone từ repo mini-erp-inventory)
 ```
 
 ## Chạy
@@ -60,8 +62,26 @@ Docker + SQL Server:
 APP_SECRET=ma-cua-ban docker compose up -d --build      # http://localhost:8090
 ```
 
+## Deploy (Vercel + Render)
+
+```
+Vercel  /                   trang giới thiệu
+        /hoc-tieng-trung/   app React          /api/node/*, /api/go/*  →  Render: hanlo-dotnet  →  PostgreSQL
+        /mini-erp/          giao diện Vue      /mini-erp/api/*         →  Render: mini-erp-api  (SQLite, seed lại mỗi lần khởi động)
+```
+
+Vercel không chạy được .NET, nên Vercel chỉ phục vụ file tĩnh và chuyển tiếp `/api` sang Render (cùng origin, không cần CORS).
+
+1. Render → New → Blueprint → chọn repo này: tạo 2 web service và 1 PostgreSQL theo `render.yaml`.
+   Mã đồng bộ (`Sync__AppSecret`) do Render sinh, xem ở service hanlo-dotnet → Environment.
+2. Nếu Render đặt tên miền khác `hanlo-dotnet.onrender.com` / `mini-erp-api.onrender.com` thì sửa lại trong `vercel.json`.
+3. Vercel → Add New Project → chọn repo này (cấu hình đã có trong `vercel.json`).
+
+Gói miễn phí: service Render ngủ sau 15 phút không có request (lần gọi đầu chờ 30–60 giây),
+PostgreSQL free của Render hết hạn sau 30 ngày; muốn giữ lâu thì đổi `ConnectionStrings__Postgres` sang Neon.
+
 Test:
 
 ```bash
-cd backend && dotnet test                                # 37 test
+cd backend && dotnet test                                # 38 test
 ```

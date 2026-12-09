@@ -1,0 +1,46 @@
+# Render Blueprint: 2 API .NET (gói free) + 1 PostgreSQL free cho Hán Lộ.
+# Giao diện của cả hai nằm trên Vercel (vercel.json), Vercel chuyển /api sang các service này.
+services:
+  - type: web
+    name: hanlo-dotnet
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: Database__Provider
+        value: Postgres
+      - key: ConnectionStrings__Postgres
+        fromDatabase: { name: hanlo-db, property: connectionString }
+      - key: Sync__AppSecret          # mã đồng bộ nhập ở nút "Đồng bộ" của app, xem trong Render → Environment
+        generateValue: true
+      - key: Jwt__Key
+        generateValue: true
+      - key: Ai__GeminiApiKey         # tùy chọn: điền để bật Hỏi AI qua server
+        sync: false
+      - key: Swagger__Enabled
+        value: "true"
+
+  # mini-erp-inventory: chạy bằng SQLite trong container, dữ liệu mẫu seed lại mỗi lần khởi động (bản demo)
+  - type: web
+    name: mini-erp-api
+    runtime: docker
+    plan: free
+    region: singapore
+    repo: https://github.com/ductt92/mini-erp-inventory
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Demo
+      - key: Jwt__Key
+        generateValue: true
+
+databases:
+  - name: hanlo-db
+    plan: free
+    region: singapore
+    databaseName: hanlo
+    user: hanlo

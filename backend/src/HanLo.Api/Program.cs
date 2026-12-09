@@ -12,12 +12,14 @@ using Microsoft.IdentityModel.Tokens;
 var builder = WebApplication.CreateBuilder(args);
 var cfg = builder.Configuration;
 
-// ---- Database: SQLite (mặc định, chạy ngay không cần cài gì) hoặc SQL Server (docker-compose)
+// ---- Database: SQLite (mặc định, chạy ngay không cần cài gì), SQL Server (docker-compose) hoặc PostgreSQL (Render)
 var provider = cfg["Database:Provider"] ?? "Sqlite";
 builder.Services.AddDbContext<HanLoDbContext>(o =>
 {
     if (provider.Equals("SqlServer", StringComparison.OrdinalIgnoreCase))
         o.UseSqlServer(cfg.GetConnectionString("SqlServer"), s => s.EnableRetryOnFailure());
+    else if (provider.Equals("Postgres", StringComparison.OrdinalIgnoreCase))
+        o.UseNpgsql(PostgresUrl.ToConnectionString(cfg.GetConnectionString("Postgres")!), s => s.EnableRetryOnFailure());
     else
         o.UseSqlite(cfg.GetConnectionString("Sqlite") ?? "Data Source=hanlo.db");
 });
@@ -62,6 +64,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<HanLoDbContext>();
+    // Migration viết cho SQL Server; SQLite và PostgreSQL tạo bảng thẳng từ model
     if (db.Database.IsSqlServer()) await db.Database.MigrateAsync();
     else await db.Database.EnsureCreatedAsync();
     await scope.ServiceProvider.GetRequiredService<ContentImporter>()

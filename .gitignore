@@ -12,3 +12,5 @@ dist/
 .vscode/
 .DS_Store
 .env
+deploy/out/
+.vercel

@@ -7,7 +7,7 @@
   "rewrites": [
     { "source": "/api/node/:path*", "destination": "https://hanlo-dotnet.onrender.com/api/node/:path*" },
     { "source": "/api/go/:path*", "destination": "https://hanlo-dotnet.onrender.com/api/go/:path*" },
-    { "source": "/mini-erp/api/:path*", "destination": "https://mini-erp-api.onrender.com/api/:path*" },
+    { "source": "/mini-erp/api/:path*", "destination": "https://mini-erp-api-zi0d.onrender.com/api/:path*" },
     { "source": "/mini-erp/:path*", "destination": "/mini-erp/index.html" }
   ]
 }

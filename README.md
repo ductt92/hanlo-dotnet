@@ -74,7 +74,7 @@ Vercel không chạy được .NET, nên Vercel chỉ phục vụ file tĩnh và
 
 1. Render → New → Blueprint → chọn repo này: tạo 2 web service và 1 PostgreSQL theo `render.yaml`.
    Mã đồng bộ (`Sync__AppSecret`) do Render sinh, xem ở service hanlo-dotnet → Environment.
-2. Nếu Render đặt tên miền khác `hanlo-dotnet.onrender.com` / `mini-erp-api.onrender.com` thì sửa lại trong `vercel.json`.
+2. Nếu Render đặt tên miền khác `hanlo-dotnet.onrender.com` / `mini-erp-api-zi0d.onrender.com` thì sửa lại trong `vercel.json`.
 3. Vercel → Add New Project → chọn repo này (cấu hình đã có trong `vercel.json`).
 
 Gói miễn phí: service Render ngủ sau 15 phút không có request (lần gọi đầu chờ 30–60 giây),

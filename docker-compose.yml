@@ -1,5 +1,5 @@
-# docker compose up -d --build   →   http://localhost:8090
-# Bản này dùng SQL Server. Muốn chạy nhanh bằng SQLite: docker build -t hanlo . && docker run -p 8090:8080 hanlo
+# docker compose up -d --build   →   http://localhost:8090 (chuyển sang /hoc-tieng-trung/)
+# Bản này dùng SQL Server. Muốn chạy nhanh bằng SQLite: docker build -t hanlo . && docker run -p 8090:8080 -e Sync__AppSecret=hanlo-docker hanlo
 name: hanlo
 
 services:
@@ -24,6 +24,8 @@ services:
       Database__Provider: SqlServer
       ConnectionStrings__SqlServer: "Server=sqlserver,1433;Database=HanLo;User Id=sa;Password=HanLo@2024;TrustServerCertificate=True"
       Jwt__Key: "${JWT_KEY:-change-this-secret-key-in-production-32+chars}"
+      Sync__AppSecret: "${APP_SECRET:-hanlo-docker}"   # mã đồng bộ nhập ở nút "Đồng bộ" của app
+      Ai__GeminiApiKey: "${GEMINI_API_KEY:-}"           # bỏ trống thì Hỏi AI qua server trả 503
       Swagger__Enabled: "true"
     ports: ["8090:8080"]
     depends_on:

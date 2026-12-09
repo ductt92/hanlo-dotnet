@@ -19,7 +19,7 @@ jobs:
       - run: dotnet test --no-build -c Release
 
   frontend:
-    name: Frontend (Vue 3) – type-check & build
+    name: Frontend (React) – build
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: frontend } }
     steps:

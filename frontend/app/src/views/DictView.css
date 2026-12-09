@@ -1,0 +1,17 @@
+/* Tra từ: ô tìm, danh sách kết quả, khung chi tiết */
+/* ô tìm (Input của react-liquis-glass): cao và chữ to hơn ô thường */
+.search.lg-input{height:56px}
+.search .lg-input-el{font-size:18px}
+.res{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 18px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:left;cursor:pointer;color:var(--ink)}
+.res:last-child{border-bottom:0}
+.res:hover{background:var(--surface-3)}
+.res.on{background:var(--jade-soft)}
+.res .ui-hz{font-size:28px}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.part{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--surface-2);text-decoration:none;color:var(--ink)}
+.part .ui-hz{font-size:36px}
+
+/* Giao diện kính: chỉ khi kính bật, tắt kính giữ nguyên kiểu ở trên (xem cuối packages/ui/src/ui.css) */
+:where(:root:not([data-glass="off"])) .res:hover{background:var(--gl-fill-strong)}
+:where(:root:not([data-glass="off"])) .res.on{background:color-mix(in srgb,var(--jade-soft) 88%,transparent)}
+:where(:root:not([data-glass="off"])) .part{background:var(--gl-fill-soft);box-shadow:var(--gl-shadow-flat)}

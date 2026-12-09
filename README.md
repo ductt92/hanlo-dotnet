@@ -1,86 +1,67 @@
-# Hán Lộ (.NET) – Học tiếng Trung theo HSK 3.0
+# Hán Lộ (.NET) – Học tiếng Trung HSK 3.0: app React + backend ASP.NET Core 8
 
-Bản **ASP.NET Core 8 + Vue 3** của web học tiếng Trung *Hán Lộ* (bản gốc viết bằng React, lưu tiến độ trong localStorage).
-Bản này đưa toàn bộ **340 bài / 10.263 từ** (Nhập môn → Cấp 7–9) vào cơ sở dữ liệu và **lưu tiến độ học trên máy chủ theo tài khoản**,
-nên học trên máy nào cũng tiếp tục được.
+Web học tiếng Trung *Hán Lộ* gồm **giao diện React giữ nguyên bản gốc** và **backend viết lại bằng ASP.NET Core 8**
+thay cho backend Node.js/Go cũ. Backend .NET theo đúng hợp đồng API cũ (đường dẫn, JSON, mã lỗi),
+nên app React chạy được mà không sửa dòng nào.
 
-## Làm được gì?
+## App làm được gì (React, giữ nguyên)
 
-| Màn hình | Chức năng |
+Lộ trình HSK 3.0 với 340 bài (Nhập môn → Cấp 7–9, 10.263 từ). Mỗi bài có bài giảng, từ mới, ngữ pháp, hội thoại và luyện tập.
+Ngoài ra có ôn tập thẻ ghi nhớ (lặp lại ngắt quãng), luyện tập trắc nghiệm, tập viết (hanzi-writer), tra từ, bảng pinyin và Hỏi AI.
+Tiến độ lưu trong trình duyệt (khóa `hanlo-v2`). Bấm **Đồng bộ** và nhập mã chung thì tiến độ được đưa lên server,
+học trên máy nào cũng tiếp tục được.
+
+Repo này không kèm 1,2 GB audio mp3 và video bài giảng của bản gốc. Không có `audio/index.json` thì app tự dùng
+giọng đọc của trình duyệt. Trang Video thì trống.
+
+## Backend .NET làm gì
+
+| API | Việc |
 |---|---|
-| **Lộ trình** | Các cấp HSK 3.0 theo giai đoạn Sơ / Trung / Cao cấp, số bài đã xong, bài nên học tiếp, mục tiêu lượt học hôm nay, chuỗi ngày liên tiếp |
-| **Nhập môn** | 4 thanh điệu (vẽ đường cong âm), thanh mẫu, bảng 401 âm tiết pinyin (bấm để nghe), 8 nét cơ bản |
-| **Bài học** | 5 phần: *Bài giảng* (mục tiêu, lời giảng, mẹo), *Từ mới* (pinyin, Hán Việt, nghĩa, câu ví dụ), *Ngữ pháp* (công thức tô phần then chốt, ví dụ), *Hội thoại*, *Luyện tập*. Bật/tắt pinyin và nghĩa. Đánh dấu xong từng phần |
-| **Ôn tập** | Thẻ ghi nhớ với lịch ôn ngắt quãng **SM-2** (Quên / Khó / Nhớ / Dễ, hiện trước khoảng chờ của từng mức). Phím tắt Space, 1–4 |
-| **Luyện tập** | Trắc nghiệm sinh từ server: xem chữ chọn nghĩa, xem nghĩa chọn chữ, chọn pinyin, nghe chọn chữ. Phương án nhiễu lấy cùng cấp |
-| **Tra từ** | Tra bằng chữ Hán, pinyin có hoặc không dấu (`nihao`, `nǐ hǎo`), nghĩa tiếng Việt hay âm Hán Việt; kết quả khớp đúng đứng đầu |
-| **Tập viết** | Xem thứ tự nét và tự viết từng nét (hanzi-writer), báo nét sai |
+| `GET /api/{node\|go}/sync?key=hanlo-v2` | Trả `{key, data, version, updatedAt}`, chưa có thì `version: 0, data: null` |
+| `PUT /api/{node\|go}/sync?key=hanlo-v2` | Body `{data, base}`. Ghi nếu server vẫn ở bản `base` (200, version mới). Máy khác đã ghi trước thì trả **409** kèm bản mới nhất, client gộp ba chiều rồi gửi lại |
+| `POST /api/{node\|go}/ai` | Màn Hỏi AI: gọi Gemini bằng khóa giấu trên server. Chỉ nhận đúng dạng hội thoại, tối đa 16 lượt, mỗi đoạn 8.000 ký tự |
+| `/api/levels`, `/api/lessons/{id}`, `/api/dict`, `/api/review/*`, `/api/practice`, `/api/auth/*`, `/api/me/*` | REST API mở rộng: nội dung 340 bài nạp vào DB, tài khoản JWT, ôn tập SM-2 tính ở server. **App React hiện chưa gọi các API này**, xem và thử ở Swagger |
 
-Phát âm dùng giọng đọc có sẵn của trình duyệt (Web Speech API). Bản này không kèm video bài giảng, lớp học trực tiếp, phần hỏi AI
-và 1,2 GB file mp3 của bản gốc.
+- Mọi request sync/AI cần header `X-App-Secret` khớp `Sync:AppSecret`. Mã được so trong thời gian hằng (`CryptographicOperations.FixedTimeEquals`). Sai mã trả `401 {"error": "sai mã đồng bộ"}`, chưa cấu hình mã thì từ chối hết.
+- **Khóa lạc quan** bằng một câu `UPDATE … WHERE Key = @key AND Version = @base` (`ExecuteUpdateAsync`). Không khóa dòng mà hai máy ghi cùng lúc cũng không mất dữ liệu. Lần ghi đầu dựa vào khóa chính để phát hiện trùng.
+- Mỗi phản hồi có header `X-Backend: dotnet`, nên client biết bản API nào đã trả lời.
+- Dữ liệu sync lưu nguyên JSON trong bảng `Docs`. Khóa Gemini riêng của người dùng bị client bỏ ra trước khi gửi.
+- Nội dung bài học dùng chung đúng một nguồn với app React: `frontend/app/src/data/lessons*.json`.
+- Hai provider: SQLite (mặc định) dùng `EnsureCreated`, SQL Server dùng migration (`InitialCreate`, `AddSyncDocs`).
 
-## Kiến trúc
+## Cấu trúc
 
 ```
-data/                    lessons*.json, pinyin.json (giữ nguyên định dạng của bản React)
+frontend/                  npm workspaces
+├─ app/                    app React (Vite, React 18, react-router HashRouter), base /hoc-tieng-trung/
+└─ packages/sync, ui       @trang/sync (đồng bộ localStorage ↔ /api/sync, gộp ba chiều), @trang/ui
 backend/
-├─ src/HanLo.Core        Entity (Level, Lesson, Word, GrammarPoint, Dialog, ReviewCard, LessonProgress, StudyDay)
-│                        + thuật toán ôn tập Srs (SM-2) + PinyinText (bỏ dấu để tra)
-├─ src/HanLo.Api         ASP.NET Core Web API: EF Core (SQLite / SQL Server), ContentImporter (JSON → DB),
-│                        JWT, controllers, IExceptionHandler → ProblemDetails; phục vụ luôn bản build Vue (wwwroot)
-└─ tests/HanLo.Tests     xUnit: SRS, pinyin, chuỗi ngày, importer, integration test qua WebApplicationFactory
-frontend/                Vue 3 + TypeScript + Vite + Pinia + Vue Router + hanzi-writer
-Dockerfile               1 image: build Vue → build .NET → aspnet runtime
-docker-compose.yml       app + SQL Server
+├─ src/HanLo.Core          Entity + thuật toán SM-2 + xử lý pinyin
+├─ src/HanLo.Api           ASP.NET Core: SyncController, AiController, API nội dung/ôn tập, EF Core, JWT
+└─ tests/HanLo.Tests       xUnit: hợp đồng sync (401/400/409), SRS, importer, integration test
+Dockerfile                 build React → build .NET → 1 image aspnet
+docker-compose.yml         app + SQL Server
 ```
-
-### Điểm kỹ thuật
-
-- **Nạp nội dung lần đầu**: `ContentImporter` đọc 10 file JSON (≈9 MB), lưu theo từng cấp (`AutoDetectChanges` tắt, `ChangeTracker.Clear()` sau mỗi cấp). Mất khoảng 2 giây trên SQLite, 6 giây trên SQL Server.
-- **Cột JSON của EF Core 8**: mục tiêu bài, lời giảng, công thức ngữ pháp, câu ví dụ, lời hội thoại luôn được đọc cùng bài nên lưu dạng JSON (`OwnsOne/OwnsMany(...).ToJson()`, primitive collection), không tách thành nhiều bảng.
-- **Index cho tra từ**: `Hanzi`, `PinyinPlain` (pinyin bỏ dấu, viết liền) để tra theo tiền tố; thẻ ôn tập có index `(UserId, Due)` cho câu "thẻ đến hạn".
-- **SM-2 giữ đúng công thức bản React**, có unit test. Ví dụ đáng nhớ: `Math.Round` của .NET mặc định làm tròn kiểu ngân hàng (6.25 → 6.2), còn JS làm tròn 6.25 → 6.3, nên phải dùng `MidpointRounding.AwayFromZero`.
-- **"Hôm nay" theo giờ Việt Nam** (`IClock`) cho mục tiêu ngày và chuỗi ngày, tách interface để test.
-- **2 provider**: SQLite (mặc định, chạy ngay) dùng `EnsureCreated`; SQL Server dùng migration `InitialCreate`. Mọi `DateTime` đọc ra đều là UTC.
-- **Nội dung xem được không cần đăng nhập**; tiến độ, ôn tập, kết quả luyện tập cần JWT.
 
 ## Chạy
 
-### Nhanh nhất (SQLite, không cần cài DB)
-
 ```bash
-cd backend && dotnet run --project src/HanLo.Api --urls http://localhost:5090
-cd frontend && npm install && npm run dev      # http://localhost:5175 (proxy /api → 5090)
+cd backend && dotnet run --project src/HanLo.Api        # http://localhost:3001 (cổng app React proxy /api tới)
+cd frontend && npm install && npm run dev               # http://localhost:5174/hoc-tieng-trung/
 ```
 
-Swagger: http://localhost:5090/swagger
+Môi trường Development đặt sẵn mã đồng bộ `hanlo-dev`: bấm **Đồng bộ** trên trang chủ app rồi nhập mã đó.
+Bật Hỏi AI qua server: `Ai__GeminiApiKey=<khóa> dotnet run …`. Swagger ở http://localhost:3001/swagger.
 
-### Docker + SQL Server
-
-```bash
-docker compose up -d --build                   # http://localhost:8090
-```
-
-Hoặc chỉ 1 container dùng SQLite: `docker build -t hanlo . && docker run -p 8090:8080 hanlo`.
-
-### Test
+Docker + SQL Server:
 
 ```bash
-cd backend && dotnet test                      # 32 test
+APP_SECRET=ma-cua-ban docker compose up -d --build      # http://localhost:8090
 ```
 
-## API
+Test:
 
-| Nhóm | Endpoint |
-|---|---|
-| Tài khoản | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/me/summary`, `PUT /api/me/settings`, `POST /api/me/intro-done` |
-| Nội dung | `GET /api/levels`, `GET /api/levels/{n}`, `GET /api/lessons/{id}`, `GET /api/pinyin` |
-| Tiến độ | `POST /api/lessons/{id}/parts/{0-4}` |
-| Ôn tập | `GET /api/review/queue`, `POST /api/review/{wordId}` (`{"rating":"Good"}`), `POST /api/review/cards`, `DELETE /api/review/{wordId}`, `GET /api/review/stats` |
-| Luyện tập | `GET /api/practice?lessonId=…` hoặc `?level=…`, `POST /api/practice/result` |
-| Tra từ | `GET /api/dict?q=…&level=…&page=…` |
-
-## Nguồn nội dung
-
-Nội dung bài học lấy từ bản React của Hán Lộ: Cấp 1–2 theo giáo trình 新HSK教程, Cấp 3 trở lên theo chuẩn
-《国际中文教育中文水平等级标准》 GF0025-2021 (danh sách từ, ngữ pháp số hóa từ repo [ivankra/hsk30](https://github.com/ivankra/hsk30), MIT).
+```bash
+cd backend && dotnet test                                # 37 test
+```

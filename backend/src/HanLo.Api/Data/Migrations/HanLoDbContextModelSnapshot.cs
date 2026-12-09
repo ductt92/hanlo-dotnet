@@ -285,6 +285,27 @@ namespace HanLo.Api.Data.Migrations
                     b.ToTable("StudyDays");
                 });
 
+            modelBuilder.Entity("HanLo.Core.Entities.SyncDoc", b =>
+                {
+                    b.Property<string>("Key")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Data")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("Version")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Key");
+
+                    b.ToTable("Docs", (string)null);
+                });
+
             modelBuilder.Entity("HanLo.Core.Entities.Word", b =>
                 {
                     b.Property<int>("Id")

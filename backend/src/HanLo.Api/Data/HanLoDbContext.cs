@@ -14,9 +14,19 @@ public class HanLoDbContext(DbContextOptions<HanLoDbContext> options) : DbContex
     public DbSet<LessonProgress> LessonProgress => Set<LessonProgress>();
     public DbSet<ReviewCard> ReviewCards => Set<ReviewCard>();
     public DbSet<StudyDay> StudyDays => Set<StudyDay>();
+    public DbSet<SyncDoc> SyncDocs => Set<SyncDoc>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
+        // Bảng docs: dữ liệu đồng bộ của app React, cùng hợp đồng với bản Node/Go
+        b.Entity<SyncDoc>(e =>
+        {
+            e.ToTable("Docs");
+            e.HasKey(x => x.Key);
+            e.Property(x => x.Key).HasMaxLength(50);
+            e.Property(x => x.Data).IsRequired();
+        });
+
         b.Entity<Level>(e =>
         {
             e.HasKey(x => x.Number);

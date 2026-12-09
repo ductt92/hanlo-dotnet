@@ -1,0 +1,78 @@
+/* @trang/ui — bảng màu, font và nền tảng dùng chung cho mọi app trong monorepo.
+   Bố cục: mọi màu là token trên :root, giao diện tối định nghĩa lại cùng tên token. */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=Noto+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;700;900&family=Ma+Shan+Zheng&display=swap');
+
+:root{
+  --bg:#F4F6F3; --surface:#FFFFFF; --surface-2:#EEF1EE; --surface-3:#F7F9F7;
+  --ink:#18201C; --ink-2:#3A4440; --muted:#5B6560; --line:#DDE3DE; --line-2:#CBD3CE;
+  --jade:#1F6F57; --jade-ink:#174F3F; --jade-soft:#E3F0EA; --on-jade:#FFFFFF;
+  --seal:#B42318; --seal-ink:#8F1D14; --seal-soft:#FBE9E7;
+  --warn-ink:#8A3A12; --warn-soft:#FDF1E3; --mark:#FDF1C7;
+  --dark:#18201C; --on-dark:#F4F6F3; --on-dark-2:#A9B5AE; --dark-2:#232B27;
+  --t1:#C2410C; --t2:#15803D; --t3:#1D4ED8; --t4:#7E22CE; --t5:#5B6560;
+  --grid:rgba(180,35,24,.32);
+  --f-ui:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-serif:'Lora',Georgia,serif;
+  --f-py:'Noto Sans',system-ui,sans-serif;
+  --f-hz:'Noto Serif SC','Songti SC','STSong','SimSun',serif;
+  --f-brush:'Ma Shan Zheng','Kaiti SC','STKaiti',serif;
+  --shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(24,32,28,.28);
+  --r:16px; --r-sm:11px;
+  /* Giao diện kính (bật/tắt bằng html[data-glass]): màu các đốm nền mờ và viền, bóng
+     của mặt kính. Thông số viền/bóng theo bản sáng/tối của react-liquis-glass. */
+  --glass-glow-1:#BFE6D3; --glass-glow-2:#FBD6B4; --glass-glow-3:#F3C6BE;
+  --glass-border:rgba(255,255,255,.62); --glass-edge:rgba(255,255,255,.9); --glass-edge-low:rgba(255,255,255,.25);
+  --glass-sheen:.22; --glass-shadow:0 10px 30px -12px rgba(24,48,38,.22),0 2px 6px rgba(24,48,38,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#19201D; --surface-2:#202825; --surface-3:#1D2521;
+  --ink:#E8EEEA; --ink-2:#C4CEC8; --muted:#98A59F; --line:#2A3430; --line-2:#3A4641;
+  --jade:#4FB592; --jade-ink:#9BDDC4; --jade-soft:#1D3229; --on-jade:#0B1410;
+  --seal:#F0715F; --seal-ink:#F7A396; --seal-soft:#3A1F1B;
+  --warn-ink:#F2B27A; --warn-soft:#3A2A1A; --mark:#4A3F12;
+  --dark:#0B0F0D; --on-dark:#E8EEEA; --on-dark-2:#98A59F; --dark-2:#161C19;
+  --t1:#FB923C; --t2:#4ADE80; --t3:#8AB0FF; --t4:#C99BFF; --t5:#98A59F;
+  --grid:rgba(240,113,95,.30);
+  --shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.6);
+  --glass-glow-1:#11392A; --glass-glow-2:#3A2514; --glass-glow-3:#381A17;
+  --glass-border:rgba(255,255,255,.12); --glass-edge:rgba(255,255,255,.22); --glass-edge-low:rgba(255,255,255,.05);
+  --glass-sheen:.06; --glass-shadow:0 10px 30px -10px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.25);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#19201D; --surface-2:#202825; --surface-3:#1D2521;
+  --ink:#E8EEEA; --ink-2:#C4CEC8; --muted:#98A59F; --line:#2A3430; --line-2:#3A4641;
+  --jade:#4FB592; --jade-ink:#9BDDC4; --jade-soft:#1D3229; --on-jade:#0B1410;
+  --seal:#F0715F; --seal-ink:#F7A396; --seal-soft:#3A1F1B;
+  --warn-ink:#F2B27A; --warn-soft:#3A2A1A; --mark:#4A3F12;
+  --dark:#0B0F0D; --on-dark:#E8EEEA; --on-dark-2:#98A59F; --dark-2:#161C19;
+  --t1:#FB923C; --t2:#4ADE80; --t3:#8AB0FF; --t4:#C99BFF; --t5:#98A59F;
+  --grid:rgba(240,113,95,.30);
+  --shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.6);
+  --glass-glow-1:#11392A; --glass-glow-2:#3A2514; --glass-glow-3:#381A17;
+  --glass-border:rgba(255,255,255,.12); --glass-edge:rgba(255,255,255,.22); --glass-edge-low:rgba(255,255,255,.05);
+  --glass-sheen:.06; --glass-shadow:0 10px 30px -10px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.25);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-ui);-webkit-font-smoothing:antialiased}
+a{color:var(--jade)} a:hover{color:var(--jade-ink)}
+button{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.25}
+p{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--jade);outline-offset:2px;border-radius:6px}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+
+/* Kiểu chữ dùng chung */
+.ui-hz{font-family:var(--f-hz);font-weight:500}
+.ui-py{font-family:var(--f-py)}
+.ui-eyebrow{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.ui-muted{color:var(--muted)}
+.ui-num{font-variant-numeric:tabular-nums}
+.ui-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t5{color:var(--t5)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

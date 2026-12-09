@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<!-- tắt kính từ trước khi vẽ trang, khỏi nháy (xem packages/ui/src/glass-mode.js) -->
+<script>try{if(localStorage.getItem("glass")==="off")document.documentElement.dataset.glass="off"}catch(e){}</script>
+<!-- giao diện sáng/tối đã chọn (packages/ui/src/theme-mode.js), đặt trước khi vẽ để khỏi nháy -->
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hán Lộ · Học tiếng Trung HSK 3.0</title>
+<meta name="description" content="Học tiếng Trung cho người Việt theo khung 新HSK教程 1–2: bài giảng, từ mới, ngữ pháp, hội thoại, ôn tập và luyện viết.">
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

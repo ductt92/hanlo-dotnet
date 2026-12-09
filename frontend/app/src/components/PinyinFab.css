@@ -1,0 +1,51 @@
+/* Nút nổi: trên điện thoại nằm trên thanh tab dưới đáy */
+.pyfab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px 0 7px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--jade),var(--jade-ink));color:#FFF;font:inherit;font-weight:700;font-size:15px;box-shadow:0 14px 30px -12px rgba(23,79,63,.6),0 0 0 4px rgba(255,255,255,.6);cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}
+.pyfab:hover{transform:translateY(-2px) scale(1.02)}
+/* đang che nút khác: trượt xuống, mờ đi và để chuột, ngón tay bấm xuyên qua (xem useAway trong PinyinFab.jsx) */
+.pyfab.is-away{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none}
+.pyfab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pyfab__hz{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--seal);font:600 19px/1 var(--f-hz);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+@media (max-width:900px){
+  .pyfab{bottom:calc(76px + env(safe-area-inset-bottom));min-height:50px;padding:0 6px}
+  .pyfab__txt{display:none}
+}
+
+/* ===== Khung bảng pinyin ===== */
+.pysheet{width:min(980px,calc(100vw - 48px));max-height:min(860px,calc(100vh - 48px));padding:0;border:0;border-radius:28px;background:var(--surface);color:var(--ink);box-shadow:0 40px 90px -30px rgba(10,20,16,.55);overflow:hidden;display:flex;flex-direction:column}
+.pysheet:not([open]){display:none}
+.pysheet::backdrop{background:rgba(14,22,19,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pysheet__grip{display:none}
+
+/* Đầu khung: nền giấy ngả xanh ngọc, con dấu đỏ */
+.pysheet__head{position:relative;display:flex;align-items:center;gap:16px;padding:22px 24px 20px;background:radial-gradient(120% 140% at 0% 0%,var(--jade-soft),transparent 60%),linear-gradient(180deg,var(--surface-3),var(--surface));border-bottom:1px solid var(--line)}
+.pysheet__seal{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:12px;background:var(--seal);color:#FFF4EE;font:700 17px/1.05 var(--f-hz);text-align:center;transform:rotate(-4deg);box-shadow:0 8px 18px -10px rgba(180,35,24,.8),inset 0 0 0 2px rgba(255,255,255,.18)}
+.pysheet__title{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pysheet__eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--jade)}
+.pysheet__title h2{margin:0;font:600 28px/1.15 var(--f-serif)}
+.pysheet__x:hover{transform:rotate(90deg)}
+
+.pysheet__body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:18px 24px 22px;overscroll-behavior:contain}
+.pysheet__body > *{flex-shrink:0} /* để khối cuộn là cả thân khung, không bóp từng phần */
+
+.pysheet__foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:13.5px;color:var(--muted)}
+
+/* Điện thoại: trượt từ dưới lên, có thanh kéo */
+@media (max-width:900px){
+  .pysheet{width:100vw;max-width:100vw;max-height:90vh;margin:auto 0 0;border-radius:26px 26px 0 0}
+  .pysheet__grip{display:block;width:44px;height:5px;border-radius:9px;background:var(--line-2);margin:10px auto -6px;position:relative;z-index:1}
+  .pysheet__head{padding:16px 16px 14px;gap:12px}
+  .pysheet__seal{width:46px;height:46px;font-size:15px}
+  .pysheet__title h2{font-size:23px}
+  .pysheet__body{padding:14px 16px calc(18px + env(safe-area-inset-bottom));gap:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pysheet[open]{animation:pysheet-in .32s cubic-bezier(.2,.9,.25,1)}
+  .pysheet[open]::backdrop{animation:pysheet-fade .25s ease}
+  @keyframes pysheet-in{from{transform:translateY(32px) scale(.98);opacity:0}}
+  @keyframes pysheet-fade{from{opacity:0}}
+  @media (max-width:900px){@keyframes pysheet-in{from{transform:translateY(100%)}}}
+}
+
+/* Giao diện kính: chỉ khi kính bật, tắt kính giữ nguyên kiểu ở trên (xem cuối packages/ui/src/ui.css) */
+:where(:root:not([data-glass="off"])) .pysheet{background:var(--gl-sheen),var(--gl-fill-strong);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:inset 0 0 0 1px var(--glass-border),inset 0 1px .5px var(--glass-edge),0 40px 90px -30px rgba(10,20,16,.55)}
+:where(:root:not([data-glass="off"])) .pysheet__head{background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--jade-soft) 85%,transparent),transparent 60%);border-bottom-color:var(--glass-border)}

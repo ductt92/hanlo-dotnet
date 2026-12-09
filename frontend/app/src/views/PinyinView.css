@@ -1,0 +1,78 @@
+/* Trang Bảng pinyin. Bảng, thẻ âm tiết, tab và chú thích thanh nằm ở components/PinyinKit.css */
+.pv{display:flex;flex-direction:column;gap:36px}
+
+/* Phần mở đầu: nền giấy ngả xanh ngọc, con dấu đỏ, chữ 拼音 mờ phía sau */
+.pv-hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 24px;padding:28px;border-radius:28px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(90% 120% at 0% 0%,var(--jade-soft),transparent 60%),radial-gradient(60% 90% at 100% 100%,var(--seal-soft),transparent 70%),var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.pv-hero__seal{display:grid;place-items:center;width:72px;height:72px;border-radius:16px;background:var(--seal);color:#FFF4EE;font:700 22px/1.05 var(--f-hz);text-align:center;transform:rotate(-4deg);box-shadow:0 12px 24px -12px rgba(180,35,24,.8),inset 0 0 0 2px rgba(255,255,255,.18)}
+.pv-hero__text{display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.pv-eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--jade)}
+.pv-hero h1{margin:0;font:600 clamp(30px,4vw,40px)/1.1 var(--f-serif)}
+.pv-hero p{margin:0;color:var(--ink-2);font-size:15.5px}
+.pv-hero__bg{position:absolute;right:-10px;top:-30px;z-index:-1;font:700 170px/1 var(--f-hz);color:var(--jade);opacity:.06;pointer-events:none;letter-spacing:-10px}
+.pv-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.pv-stats div{display:flex;flex-direction:column-reverse;gap:2px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--surface) 80%,transparent);border:1px solid var(--line)}
+.pv-stats dd{margin:0;font:600 30px/1 var(--f-serif);color:var(--jade)}
+.pv-stats dt{font-weight:600;font-size:14px;display:flex;flex-direction:column}
+.pv-stats small{font-weight:400;color:var(--muted);font-size:12px}
+
+/* Tiêu đề mỗi phần: số tròn + tên + một dòng giải thích */
+.pv-sec{display:flex;flex-direction:column;gap:16px}
+.pv-sec__head{display:flex;align-items:flex-start;gap:14px}
+.pv-sec__head h2{margin:0;font:600 24px/1.2 var(--f-serif)}
+.pv-sec__head p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+.pv-num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--surface);font-weight:700;font-size:15px;margin-top:2px}
+
+/* Phụ âm đầu: thẻ nhóm với các phím bấm */
+.pv-inits{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pv-init{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:var(--surface);border:1px solid var(--line)}
+.pv-init header{display:flex;justify-content:space-between;align-items:baseline}
+.pv-init header span{font-size:12px;color:var(--muted)}
+.pv-init__keys{display:flex;flex-wrap:wrap;gap:8px}
+.pv-key{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:56px;padding:6px 10px;border:1px solid var(--line);border-bottom-width:3px;border-radius:14px;background:var(--surface-3);color:var(--ink);cursor:pointer;transition:transform .12s,background .12s,border-color .12s}
+.pv-key b{font:600 20px/1.1 var(--f-py);color:var(--jade)}
+.pv-key small{font:500 12px var(--f-py);color:var(--muted)}
+.pv-key:hover{background:var(--jade-soft);border-color:var(--jade)}
+.pv-key:active{transform:translateY(2px);border-bottom-width:1px}
+.pv-init p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+
+/* Bảng ghép: khối có nền nhẹ bao thẻ âm tiết, tab và bảng */
+.pv-play{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:24px;background:var(--surface-2)}
+.pv-play .pk-table{box-shadow:0 1px 0 var(--line)}
+.pv-play .pyc-wrap{max-height:70vh}
+
+/* Quy tắc viết */
+.pv-rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.pv-rule{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 18px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.pv-rule::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--seal)}
+.pv-rule__n{font:600 13px var(--f-serif);color:var(--seal)}
+.pv-rule b{font-size:16px}
+.pv-rule p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.55}
+.pv-rule em{font-style:normal;font-family:var(--f-py);font-weight:600;color:var(--jade);background:var(--jade-soft);padding:0 5px;border-radius:6px;white-space:nowrap}
+
+/* Liên kết sang Cấp 0 */
+.pv-next{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:20px;background:var(--ink);color:var(--surface);text-decoration:none;transition:transform .15s}
+.pv-next:hover{color:var(--surface);transform:translateY(-2px)}
+.pv-next__hz{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.1);font:500 28px/1 var(--f-hz)}
+.pv-next span:nth-child(2){flex:1;display:flex;flex-direction:column}
+.pv-next small{opacity:.75;font-size:13.5px}
+
+@media (max-width:700px){
+  .pv{gap:28px}
+  .pv-hero{grid-template-columns:1fr;padding:20px;border-radius:24px}
+  .pv-hero__seal{width:56px;height:56px;font-size:18px}
+  .pv-hero__bg{font-size:120px;top:-10px}
+  .pv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-stats dd{font-size:26px}
+  .pv-play{padding:10px;border-radius:20px;margin:0 -6px}
+}
+
+/* Giao diện kính: chỉ khi kính bật, tắt kính giữ nguyên kiểu ở trên (xem cuối packages/ui/src/ui.css) */
+:where(:root:not([data-glass="off"])) .pv-hero{background:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--jade-soft) 80%,transparent),transparent 60%),radial-gradient(60% 90% at 100% 100%,color-mix(in srgb,var(--seal-soft) 80%,transparent),transparent 70%),var(--gl-sheen),var(--gl-fill);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-color:var(--glass-border);box-shadow:var(--gl-shadow)}
+:where(:root:not([data-glass="off"])) .pv-stats div{background:var(--gl-fill);border-color:var(--glass-border);box-shadow:var(--gl-shadow-flat)}
+:where(:root:not([data-glass="off"])) :is(.pv-init,.pv-rule){background:var(--gl-sheen),var(--gl-fill);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-color:var(--glass-border);box-shadow:var(--gl-shadow)}
+:where(:root:not([data-glass="off"])) .pv-key{background:var(--gl-fill-strong)}
+:where(:root:not([data-glass="off"])) .pv-play{background:var(--gl-fill-soft);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);box-shadow:var(--gl-shadow)}
+
+/* biểu tượng loa ở góc phím (bấm để nghe) */
+.pv-key.has-sound::after{top:4px;right:4px;width:10px;height:10px}

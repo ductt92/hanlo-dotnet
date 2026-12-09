@@ -1,0 +1,23 @@
+/* Ôn tập: thẻ ghi nhớ lật 3D */
+.fc-wrap{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.flip{perspective:1400px;cursor:pointer;border:0;background:none;padding:0;text-align:inherit;width:100%;color:inherit}
+.flip-in{position:relative;min-height:400px;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .corner{position:absolute;top:18px;left:22px}
+.face .big{font:500 128px/1.1 var(--f-hz)}
+@media (max-width:600px){.face .big{font-size:104px}.flip-in{min-height:360px}}
+/* Giảm chuyển động: bỏ hiệu ứng lật, đổi mặt ngay */
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+.rates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;border-radius:12px;border:0;font-weight:600;font-size:16px;cursor:pointer}
+.rate small{font-size:12px;font-weight:500;opacity:.85}
+.r1{background:var(--seal-soft);color:var(--seal-ink)}
+.r2{background:var(--warn-soft);color:var(--warn-ink)}
+.r3{background:var(--jade-soft);color:var(--jade-ink)}
+.r4{background:var(--jade);color:var(--on-jade)}
+
+/* Giao diện kính: chỉ khi kính bật, tắt kính giữ nguyên kiểu ở trên (xem cuối packages/ui/src/ui.css) */
+/* mặt thẻ lật 3D không dùng backdrop-filter: trình duyệt vẽ sai trong khối preserve-3d */
+:where(:root:not([data-glass="off"])) .face{background:var(--gl-sheen),color-mix(in srgb,var(--surface) 88%,transparent);border-color:var(--glass-border);box-shadow:var(--gl-shadow)}

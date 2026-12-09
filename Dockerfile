@@ -1,11 +1,9 @@
-# 1 image chứa cả API (.NET 8) và giao diện Vue đã build (phục vụ từ wwwroot)
+# 1 image chứa cả API (.NET 8) và app React đã build (phục vụ ở /hoc-tieng-trung/)
 
 FROM node:20-alpine AS web
 WORKDIR /web
-COPY frontend/package*.json ./
-RUN npm ci
 COPY frontend/ ./
-RUN npm run build
+RUN npm ci && npm run build
 
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS api
 WORKDIR /src
@@ -18,8 +16,8 @@ RUN dotnet publish src/HanLo.Api/HanLo.Api.csproj -c Release -o /out --no-restor
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 COPY --from=api /out ./
-COPY --from=web /web/dist ./wwwroot
-COPY data ./data
+COPY --from=web /web/app/dist ./wwwroot/hoc-tieng-trung
+COPY frontend/app/src/data ./data
 RUN mkdir -p /app/db && chown app /app/db
 ENV ASPNETCORE_URLS=http://+:8080 \
     Content__DataDir=/app/data \

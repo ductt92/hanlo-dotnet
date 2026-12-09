@@ -18,6 +18,7 @@ public class ApiFactory : WebApplicationFactory<Program>
         b.UseEnvironment("Testing");
         b.UseSetting("Database:Provider", "Sqlite");
         b.UseSetting("ConnectionStrings:Sqlite", $"Data Source={_db}");
+        b.UseSetting("Sync:AppSecret", SyncTests.Secret);
     }
 
     protected override void Dispose(bool disposing)

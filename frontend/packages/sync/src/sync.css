@@ -1,0 +1,28 @@
+/* Dùng token màu của app chứa nó (--surface, --ink, --muted, --line, --jade), có màu dự phòng */
+.sync{position:relative;display:inline-block;font-size:13px}
+/* nút là Button kính của react-liquis-glass; chấm và nhãn nằm trong .lg-btn-label */
+.sync__btn .lg-btn-label{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.sync__dot{width:8px;height:8px;border-radius:50%;background:var(--muted,#8A847A)}
+.sync__btn.is-ok .sync__dot{background:#2F9E6A}
+.sync__btn.is-syncing .sync__dot,.sync__btn.is-idle .sync__dot{background:#E0A43A;animation:sync-blink 1s infinite}
+.sync__btn.is-error .sync__dot,.sync__btn.is-denied .sync__dot{background:#D9443A}
+@keyframes sync-blink{50%{opacity:.3}}
+.sync__pop{position:absolute;z-index:50;top:calc(100% + 8px);left:0;width:min(300px,calc(100vw - 32px));padding:16px;border-radius:16px;background:var(--surface,#FFF);color:var(--ink,#1C1A17);border:1px solid var(--line,#E4DED4);box-shadow:0 18px 40px -18px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px;text-align:left}
+.sync__pop form{display:flex;flex-direction:column;gap:10px}
+.sync__pop b{font-size:15px}
+.sync__pop p{margin:0;color:var(--muted,#6B655C);line-height:1.45}
+.sync__err{color:#D9443A!important;font-weight:600}
+.sync--end .sync__pop{left:auto;right:0}
+.sync__tag{padding:1px 7px;border-radius:999px;background:var(--line,#E4DED4);font-size:11px;font-weight:700}
+.sync__seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0;padding:4px;border:1px solid var(--line,#E4DED4);border-radius:12px}
+.sync__seg legend{padding:0 4px;font-size:12px;font-weight:600;color:var(--muted,#6B655C)}
+.sync__seg label{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:9px;font-weight:600;cursor:pointer}
+.sync__seg label.is-on{background:var(--ink,#1C1A17);color:var(--surface,#FFF)}
+.sync__seg input{position:absolute;opacity:0;pointer-events:none}
+.sync__seg label:has(input:focus-visible){outline:2px solid var(--ink,#1C1A17);outline-offset:1px}
+.sync__small{font-size:12px}
+
+/* Giao diện kính (html không có data-glass="off"): khung là kính. Biến --gl-* do
+   @trang/ui đặt; app không có thì rơi về mặt đặc như trên */
+:where(:root:not([data-glass="off"])) .sync__pop{background:var(--gl-sheen,none),var(--gl-fill-strong,var(--surface,#FFF));-webkit-backdrop-filter:var(--gl-blur,none);backdrop-filter:var(--gl-blur,none);border-color:var(--glass-border,var(--line,#E4DED4));box-shadow:var(--gl-shadow-flat,0 0 #0000),0 18px 40px -18px rgba(0,0,0,.35)}
+:where(:root:not([data-glass="off"])) .sync__seg{border-color:var(--glass-border,var(--line,#E4DED4))}

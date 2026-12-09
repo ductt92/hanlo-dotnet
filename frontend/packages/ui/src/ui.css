@@ -1,0 +1,98 @@
+/* @trang/ui — kiểu của các component dùng chung */
+.ui-stack{display:flex;flex-direction:column}
+.ui-row{display:flex;align-items:center}
+.ui-pagehead{justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+
+/* Nút, nhãn, tab, công tắc, ô tích, thanh tiến độ, thông báo là component của react-liquis-glass
+   (components.jsx); ở đây chỉ chỉnh vài chỗ cho hợp tông của app. */
+.lg-btn.ui-btn--light{--lg-c:var(--on-dark);color:var(--dark)}
+.lg-btn.ui-iconbtn--ondark{--lg-c:var(--on-dark);color:var(--on-dark);border-color:var(--on-dark-2)}
+.lg-btn.ui-iconbtn{flex:none;padding:0}
+.lg-btn.ui-link{min-height:36px}
+.ui-grow{flex:1;min-width:0}
+
+/* Thẻ: Card bare của thư viện (components.jsx); giữ bo góc, màu chữ và không cắt nội dung như trước.
+   Thẻ tối và thẻ mờ là Card plain, tô màu riêng (.ui-card. để thắng .lg-card-plain) */
+.ui-card{border-radius:var(--r)}
+.ui-card.lg-card{border-radius:var(--r);overflow:visible;color:inherit}
+.ui-card--pad{padding:24px}
+@media (max-width:600px){.ui-card--pad{padding:18px}}
+.ui-card.ui-card--dark{background:var(--dark);color:var(--on-dark);border:1px solid transparent}
+.ui-card--dark .ui-eyebrow,.ui-card--dark .ui-muted{color:var(--on-dark-2)}
+.ui-card.ui-card--muted{background:var(--surface-2);border:1px dashed var(--line-2)}
+.ui-card.ui-card--accent{border:2px solid var(--jade)}
+
+.ui-kbd{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:5px;border:1px solid var(--line-2);background:var(--surface);font:600 12px var(--f-ui);color:var(--ink-2)}
+.ui-bar{flex:1;min-width:0}
+.ui-tabs{overflow-x:auto}
+.ui-tabs__ok{color:var(--jade);margin-left:6px}
+.ui-field{display:flex;flex-direction:column;gap:6px}
+.ui-field label{font-size:14px;color:var(--ink-2)}
+
+.ui-crumbs{font-size:14px}
+.ui-tile{padding:16px 18px;border-radius:12px;display:flex;flex-direction:column;gap:2px}
+.ui-tile b{font-size:22px}
+.ui-tile small{font-size:14px;font-weight:500}
+.ui-empty{padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ui-empty__glyph{font-size:64px;color:var(--line-2);line-height:1}
+
+/* Khung app */
+.ui-app{display:flex;min-height:100vh}
+.ui-side{width:248px;flex:none;position:sticky;top:0;height:100vh;background:var(--surface);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:24px;overflow-y:auto}
+.ui-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);padding:0 4px}
+.ui-brand:hover{color:var(--ink)}
+.ui-brand__mark{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;background:var(--jade);color:var(--on-jade);font:700 17px var(--f-hz);flex:none}
+.ui-brand b{display:block;font-size:17px}.ui-brand small{display:block;font-size:12px;color:var(--muted)}
+.ui-nav{display:flex;flex-direction:column;gap:2px}
+.ui-nav a{display:flex;align-items:center;gap:12px;padding:0 12px;min-height:44px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-weight:500}
+.ui-nav a:hover{background:var(--surface-2);color:var(--ink)}
+.ui-nav a.is-on{background:var(--jade-soft);color:var(--jade-ink);font-weight:600}
+.ui-badge{margin-left:auto;font-size:12px;font-weight:600;background:var(--seal);color:#FFFFFF;border-radius:999px;padding:1px 8px;min-width:22px;text-align:center}
+.ui-main{flex:1;min-width:0;padding:32px max(16px,env(safe-area-inset-right)) 96px max(16px,env(safe-area-inset-left))}
+.ui-wrap{max-width:1120px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:28px}
+.ui-tabbar{display:none}
+@media (max-width:900px){
+  .ui-side{display:none}
+  .ui-main{padding-top:16px;padding-bottom:110px}
+  .ui-wrap{padding:0;gap:22px}
+  .ui-tabbar{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+  .ui-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;min-width:0;color:var(--muted);text-decoration:none;font-size:11px;font-weight:500;position:relative;white-space:nowrap;letter-spacing:-.01em}
+  .ui-tabbar a.is-on{color:var(--jade);font-weight:700}
+  .ui-dot{position:absolute;top:6px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:999px;background:var(--seal);color:#FFFFFF;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+}
+
+/* ===== Giao diện kính cho khung app =====
+   Chỉ áp khi kính bật (html không có data-glass="off"); tắt kính thì mọi thứ ở trên giữ nguyên
+   kiểu phẳng. Bọc trong :where() để độ ưu tiên bằng kiểu gốc: các trạng thái như .is-on,
+   :hover, :disabled viết ở trên vẫn thắng. Mờ nền dùng --lg-blur/--lg-saturate của
+   react-liquis-glass, màu kính lấy từ --surface nên tự theo sáng/tối. */
+:root:not([data-glass="off"]){
+  --gl-blur:blur(var(--lg-blur,22px)) saturate(var(--lg-saturate,190%));
+  --gl-sheen:linear-gradient(145deg,rgba(255,255,255,var(--glass-sheen)),rgba(255,255,255,0) 45%,rgba(255,255,255,calc(var(--glass-sheen) / 2)));
+  --gl-fill:color-mix(in srgb,var(--surface) 56%,transparent);
+  --gl-fill-strong:color-mix(in srgb,var(--surface) 80%,transparent);
+  --gl-fill-soft:color-mix(in srgb,var(--surface) 38%,transparent);
+  --gl-hover:color-mix(in srgb,var(--surface) 88%,transparent);
+  --gl-shadow:inset 0 1px .5px var(--glass-edge),inset 0 -1px 1px var(--glass-edge-low),var(--glass-shadow);
+  --gl-shadow-flat:inset 0 1px .5px var(--glass-edge),inset 0 -1px 1px var(--glass-edge-low);
+}
+/* thẻ thường là lg-glass của thư viện; thẻ tối giữ tông tối nhưng trong mờ, chữ sáng vẫn đủ tương phản */
+:where(:root:not([data-glass="off"])) .ui-card.ui-card--dark{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,0) 50%),color-mix(in srgb,var(--dark) 92%,transparent);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-color:rgba(255,255,255,.1);box-shadow:inset 0 1px .5px rgba(255,255,255,.18),var(--glass-shadow)}
+:where(:root:not([data-glass="off"])) .ui-card.ui-card--muted{background:var(--gl-fill-soft)}
+:where(:root:not([data-glass="off"])) .ui-kbd{background:var(--gl-fill-strong)}
+
+/* khung app: thanh bên và thanh tab dưới là kính, nội dung cuộn qua phía sau */
+:where(:root:not([data-glass="off"])) .ui-side{background:var(--gl-sheen),var(--gl-fill);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-right-color:var(--glass-border);box-shadow:var(--gl-shadow-flat),8px 0 30px -24px rgba(0,0,0,.3)}
+:where(:root:not([data-glass="off"])) .ui-nav a:hover{background:var(--gl-fill-strong)}
+:where(:root:not([data-glass="off"])) .ui-nav a.is-on{background:color-mix(in srgb,var(--jade-soft) 85%,transparent);box-shadow:var(--gl-shadow-flat)}
+@media (max-width:900px){
+  :where(:root:not([data-glass="off"])) .ui-tabbar{background:var(--gl-sheen),var(--gl-fill-strong);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-top-color:var(--glass-border);box-shadow:inset 0 1px .5px var(--glass-edge),0 -10px 30px -18px rgba(0,0,0,.28)}
+}
+
+/* Thanh trên cùng chỉ có trên điện thoại (thanh bên bị ẩn): tên app và nút bật/tắt kính */
+.ui-mbar{display:none}
+@media (max-width:900px){
+  .ui-mbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-6px}
+  .ui-mbar .ui-brand__mark{width:34px;height:34px;font-size:14px;border-radius:8px}
+  .ui-mbar .ui-brand b{font-size:16px}
+}

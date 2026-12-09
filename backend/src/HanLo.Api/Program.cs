@@ -26,6 +26,7 @@ builder.Services.AddSingleton(new ContentPaths(DataDirectory.Resolve(cfg["Conten
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<ActivityService>();
 builder.Services.AddScoped<ContentImporter>();
+builder.Services.AddHttpClient();
 
 // ---- JWT
 builder.Services.Configure<JwtOptions>(cfg.GetSection("Jwt"));
@@ -77,12 +78,13 @@ if (cfg.GetValue("Swagger:Enabled", app.Environment.IsDevelopment()))
 app.UseCors();
 app.UseResponseCaching();
 app.UseDefaultFiles();
-app.UseStaticFiles();   // bản build Vue (wwwroot) khi chạy trong Docker
+app.UseStaticFiles();   // bản build React (wwwroot/hoc-tieng-trung) khi chạy trong Docker
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health");
-app.MapFallbackToFile("index.html");  // route của SPA (/lesson/3-1...) trả về index.html
+// App React build với base /hoc-tieng-trung/ và dùng HashRouter, nên chỉ cần chuyển trang gốc sang đó
+app.MapGet("/", () => Results.Redirect("/hoc-tieng-trung/")).ExcludeFromDescription();
 
 app.Run();
 

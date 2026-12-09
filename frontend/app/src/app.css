@@ -1,0 +1,50 @@
+/* Kiểu dùng chung trong app học (component chung nằm ở @trang/ui; mỗi màn hình có file css riêng trong views/) */
+.hv{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+
+/* Khung: hộp mục tiêu ngày và nút về trang chủ ở cuối thanh bên */
+.side-goal{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+/* thanh bên chỉ rộng 248px: "Trang chủ" và nút Liquis glass không vừa một hàng, xếp thành hai hàng */
+.side-links{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+.side-links .glass-toggle,.side-links .theme-toggle{align-self:flex-start;margin-left:6px}
+/* thanh trên cùng ở điện thoại: nút sáng/tối (chỉ biểu tượng) cạnh nút Liquis glass */
+.mobile-tools{display:flex;align-items:center;gap:6px;flex:none}
+.side-home{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 12px;border-radius:9px;color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.side-home:hover{background:var(--surface-2);color:var(--ink)}
+.side-goal__box{padding:14px;border-radius:12px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px}
+
+/* Phản hồi khi bấm: nút nào cũng lún nhẹ (nút có kiểu nhấn riêng thì giữ kiểu của nó) */
+:where(button:not(:disabled), [role="button"]):active{transform:scale(.96)}
+/* Nút vừa bấm để nghe sáng nhịp cho tới khi đọc xong (core/speech.js đặt data-speaking) */
+[data-speaking]{animation:speaking 1.1s ease-in-out infinite;outline:2px solid var(--jade);outline-offset:2px}
+@keyframes speaking{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--jade) 45%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--jade) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){[data-speaking]{animation:none}}
+/* Chỗ nào bấm vào là nghe được: thêm biểu tượng loa nhỏ ở góc (class has-sound, phần tử cần position khác static) */
+.has-sound{position:relative}
+.has-sound::after{content:"";position:absolute;top:5px;right:5px;width:12px;height:12px;background:var(--jade);opacity:.55;pointer-events:none;
+  -webkit-mask:var(--sound-ico) center/contain no-repeat;mask:var(--sound-ico) center/contain no-repeat;transition:opacity .15s}
+.has-sound:hover::after,.has-sound[data-speaking]::after{opacity:1}
+:root{--sound-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* Thẻ từ và câu ví dụ */
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.word{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.word__top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.word__hz{font-size:34px;line-height:1.15}
+.word__act{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.ex{padding:10px 12px;border-radius:10px;background:var(--surface-3);border:1px solid var(--line);display:flex;flex-direction:column;gap:1px;font-size:14px}
+.ex__py{font-size:13px;color:var(--muted)}
+
+/* ===== Giao diện kính (tắt kính thì giữ nguyên kiểu phẳng ở trên; xem cuối packages/ui/src/ui.css) =====
+   Kính chỉ ra kính khi phía sau có màu: nền là vài đốm ngọc bích, cam ấm, đỏ son thật mờ,
+   cố định theo khung nhìn để mặt kính đổi sắc nhẹ khi cuộn. Lớp ::before thay cho
+   background-attachment:fixed vì Safari trên iPhone bỏ qua thuộc tính đó. */
+:root:not([data-glass="off"]) body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(48vmax 40vmax at 6% 4%,var(--glass-glow-1),transparent 70%),
+    radial-gradient(42vmax 36vmax at 96% 22%,var(--glass-glow-2),transparent 70%),
+    radial-gradient(46vmax 40vmax at 60% 104%,var(--glass-glow-3),transparent 70%),
+    radial-gradient(36vmax 30vmax at 12% 86%,var(--glass-glow-1),transparent 70%)}
+:where(:root:not([data-glass="off"])) .side-home:hover{background:var(--gl-fill-strong)}
+:where(:root:not([data-glass="off"])) .side-goal__box{background:var(--gl-fill-soft);box-shadow:var(--gl-shadow-flat)}
+:where(:root:not([data-glass="off"])) .word{background:var(--gl-sheen),var(--gl-fill);-webkit-backdrop-filter:var(--gl-blur);backdrop-filter:var(--gl-blur);border-color:var(--glass-border);box-shadow:var(--gl-shadow)}
+:where(:root:not([data-glass="off"])) .word__act{border-top-color:color-mix(in srgb,var(--line-2) 70%,transparent)}
+:where(:root:not([data-glass="off"])) .ex{background:var(--gl-fill-soft);border-color:var(--glass-border)}

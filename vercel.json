@@ -7,7 +7,11 @@
   "rewrites": [
     { "source": "/api/node/:path*", "destination": "https://hanlo-dotnet.onrender.com/api/node/:path*" },
     { "source": "/api/go/:path*", "destination": "https://hanlo-dotnet.onrender.com/api/go/:path*" },
-    { "source": "/mini-erp/api/:path*", "destination": "https://mini-erp-api-zi0d.onrender.com/api/:path*" },
-    { "source": "/mini-erp/:path*", "destination": "/mini-erp/index.html" }
+    { "source": "/erp/api/:path*", "destination": "https://mini-erp-api-zi0d.onrender.com/api/:path*" },
+    { "source": "/erp/:path*", "destination": "/erp/index.html" }
+  ],
+  "redirects": [
+    { "source": "/mini-erp", "destination": "/erp/", "permanent": true },
+    { "source": "/mini-erp/:path*", "destination": "/erp/:path*", "permanent": true }
   ]
 }

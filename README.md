@@ -43,7 +43,7 @@ backend/
 Dockerfile                 build React → build .NET → 1 image aspnet
 docker-compose.yml         app + SQL Server
 render.yaml                Render Blueprint: API Hán Lộ + API mini-erp + PostgreSQL
-vercel.json, deploy/       Vercel: trang giới thiệu, /hoc-tieng-trung/ (React), /mini-erp/ (Vue, clone từ repo mini-erp-inventory)
+vercel.json, deploy/       Vercel: trang giới thiệu, /hoc-tieng-trung/ (React), /erp/ (Vue, clone từ repo mini-erp-inventory)
 ```
 
 ## Chạy
@@ -67,7 +67,7 @@ APP_SECRET=ma-cua-ban docker compose up -d --build      # http://localhost:8090
 ```
 Vercel  /                   trang giới thiệu
         /hoc-tieng-trung/   app React          /api/node/*, /api/go/*  →  Render: hanlo-dotnet  →  PostgreSQL
-        /mini-erp/          giao diện Vue      /mini-erp/api/*         →  Render: mini-erp-api  (SQLite, seed lại mỗi lần khởi động)
+        /erp/               giao diện Vue      /erp/api/*              →  Render: mini-erp-api  (SQLite, seed lại mỗi lần khởi động)
 ```
 
 Vercel không chạy được .NET, nên Vercel chỉ phục vụ file tĩnh và chuyển tiếp `/api` sang Render (cùng origin, không cần CORS).
